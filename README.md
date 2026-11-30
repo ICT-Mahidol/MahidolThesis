@@ -2,6 +2,8 @@
 
 A LaTeX template for theses, thematic papers, and independent studies at the Faculty of Graduate Studies, Mahidol University. Updated for PR07284 (B.E. 2569 / 2026).
 
+You can find the docx template here: https://drive.google.com/file/d/1j2AWLahZI-PndKpLTeODGEVJFQ5dKXZ7/view
+
 ## Which template should I use?
 
 | Study Plan | Format | File |
