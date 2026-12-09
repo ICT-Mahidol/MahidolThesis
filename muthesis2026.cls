@@ -1015,5 +1015,5 @@
 \addtocontents{toc}{ \protect \contentsline{chapter}{\hfill}{\textbf{Page}}{}}
 \addtocontents{lot}{ \protect \contentsline{chapter}{Table}{\textbf{Page}}{}}
 \addtocontents{lof}{ \protect \contentsline{chapter}{Figure}{\textbf{Page}}{}}
-\renewcommand*\l@figure{\@dottedtocline{1}{0em}{2.3em}}  % define indent = 0
-\renewcommand*\l@table{\@dottedtocline{1}{0em}{2.3em}}  % define indent = 0
+\renewcommand*\l@figure{\@dottedtocline{0}{0em}{2.3em}}  % define indent = 0
+\renewcommand*\l@table{\@dottedtocline{0}{0em}{2.3em}}  % define indent = 0
