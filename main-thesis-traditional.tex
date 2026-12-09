@@ -1,5 +1,6 @@
 % Main file for Thesis plan, Traditional Format.
 % PR07284 requires 6 mandatory chapters for Thesis Traditional Format.
+% Thai program (English-language book): use \documentclass[thaiprogram]{muthesis2026}
 \documentclass{muthesis2026}
 \thesisplan
 \usepackage[numbers]{natbib}
@@ -36,6 +37,12 @@
 \linespacing{1.2}
 Write the abstract here. Keep within two pages.
 }
+
+% Thai programs only: add a Thai abstract after the English one.
+% Requires \documentclass[thaiprogram]{muthesis2026} and XeLaTeX.
+%\thaiabstract{%
+%เขียนบทคัดย่อภาษาไทยที่นี่ ความยาวไม่เกิน 2 หน้า
+%}
 
 \tableofcontents
 \listoftables

@@ -1,0 +1,91 @@
+% Main file for Thesis plan, Publication-based Format, Thai-language book (Thai program).
+% PR07284 requires at least one published or accepted publication.
+% Compile with XeLaTeX: latexmk -xelatex main-th-thesis-publication.tex
+\documentclass{muthesis2026-th}
+\thesisplan
+\usepackage[numbers]{natbib}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{url}
+\usepackage[flushleft]{threeparttable}
+
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\thaititle{ชื่อเรื่องวิทยานิพนธ์ภาษาไทย}
+\title{English Title of Thesis}
+\input{preamble-th}
+
+\begin{document}
+
+\maketitle
+
+\acknowledgements{%
+เขียนกิตติกรรมประกาศด้วยภาษาเขียนที่เป็นทางการ ความยาวไม่เกิน 1 หน้า
+การกล่าวถึงบุคคลต้องระบุคำนำหน้าชื่อ ชื่อ และนามสกุลให้ครบถ้วนถูกต้อง
+}
+
+\thaiabstract{%
+เขียนบทคัดย่อภาษาไทยที่นี่ ความยาวไม่เกิน 2 หน้า
+}
+
+\abstract{%
+Write the English abstract here. Keep within two pages.
+}
+
+\tableofcontents
+\listoftables
+\listoffigures
+%\listofabbreviations{%
+%\begin{tabbing}
+%\hspace{4cm}\=\kill
+%{\bfseries สัญลักษณ์/คำย่อ} \> {\bfseries ความหมาย} \\
+%DNA \> Deoxyribonucleic Acid \\
+%RNA \> Ribonucleic Acid \\
+%\end{tabbing}
+%}
+
+\chapter{บทสรุป}
+% บทนี้สังเคราะห์เนื้อหาของผลงานตีพิมพ์ทั้งหมดให้เป็นเรื่องเดียวกันอย่างมีเอกภาพ ประกอบด้วย
+%   - ความเป็นมาและความสำคัญของการศึกษา
+%   - วัตถุประสงค์ของการวิจัย
+%   - ขอบเขตของการวิจัย
+%   - ความเชื่อมโยงของผลงานตีพิมพ์แต่ละเรื่องกับเป้าหมายของการวิจัย
+
+เขียนบทสรุปที่นี่ \cite{mount2004bioinformatics}
+
+\chapter{ผลงานตีพิมพ์}
+% นำเสนอผลงานที่ได้รับการตีพิมพ์หรือได้รับการตอบรับให้ตีพิมพ์อย่างน้อย 1 เรื่อง
+% แต่ละเรื่องเป็นหัวข้อหลัก (2.1, 2.2, ...) และต้องได้รับอนุญาตจากสำนักพิมพ์
+% เลขหน้าต้องเรียงต่อเนื่องกับเลขหน้าของเล่ม
+
+\section{ชื่อผลงานตีพิมพ์เรื่องที่ 1}
+% ใส่เนื้อหาฉบับเต็มของผลงานตีพิมพ์ อาจใช้ \includepdf จากแพ็กเกจ pdfpages
+% เพื่อแทรกไฟล์ PDF ที่ตีพิมพ์แล้ว หรือจัดรูปแบบเนื้อหาใหม่ด้วย LaTeX
+
+\subsection{หัวข้อย่อย}
+เนื้อหาของหัวข้อย่อย
+
+% หากมีผลงานมากกว่า 1 เรื่อง ให้เพิ่มหัวข้อหลัก
+%\section{ชื่อผลงานตีพิมพ์เรื่องที่ 2}
+
+\chapter{เนื้อหาเพิ่มเติม}
+% ใส่บทนี้เฉพาะกรณีที่ผลงานตีพิมพ์ยังไม่ครอบคลุมวัตถุประสงค์ของการวิจัยทั้งหมด
+% หากครอบคลุมแล้ว ให้ลบบทนี้ออก
+
+\bibliographystyle{unsrtnat}
+% รายการอ้างอิงต้องรวมการอ้างอิงจากบทสรุป ผลงานตีพิมพ์ และเนื้อหาเพิ่มเติมไว้ในรายการเดียว
+\bibliography{references}
+
+\appendix
+\chapter{หลักฐานการอนุญาตให้เผยแพร่จากสำนักพิมพ์}
+% PR07284 กำหนดให้แนบหลักฐานการอนุญาตให้เผยแพร่ผลงานจากสำนักพิมพ์ไว้ในภาคผนวก
+% ส่วนนี้จำเป็นสำหรับรูปแบบที่ 2 (Publication-based Format)
+
+\biography
+
+\end{document}

@@ -24,14 +24,49 @@
 \ProvidesClass{muthesis2026}[2026/06/06 v0.200 Mahidol University thesis class]
 \LoadClass[12pt,a4paper]{report}
 
-\RequirePackage{times}
 \RequirePackage{ifthen}
-\usepackage[hidelinks,bookmarks]{hyperref}
 \newboolean{@natbibmode}\setboolean{@natbibmode}{false}
 \DeclareOption{natbib}{%
   \setboolean{@natbibmode}{true}%
 }
+% Thai program, English-language book: adds the Thai abstract page.
+% Needs XeLaTeX for the Thai font and Thai line breaking.
+\newboolean{@thaiprogram}\setboolean{@thaiprogram}{false}
+\DeclareOption{thaiprogram}{%
+  \setboolean{@thaiprogram}{true}%
+}
 \ProcessOptions\relax
+\RequirePackage{iftex}% outside the conditional so that \ifXeTeX is known when skipped
+\if@thaiprogram
+  \ifXeTeX\else
+    \ClassError{muthesis2026}{The thaiprogram option needs XeLaTeX}%
+      {Compile with xelatex (or latexmk -xelatex).}
+  \fi
+  \RequirePackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX}
+  % TeX Gyre Termes, a Times clone from TeX Live (the times package does not work with fontspec)
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular,
+    BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  % TH Sarabun New at 16pt next to 12pt Times, as in the FGS template
+  \IfFontExistsTF{TH Sarabun New}{%
+    \newfontfamily\thaifont{TH Sarabun New}[Scale=1.3333, Script=Thai]%
+  }{%
+    \IfFileExists{fonts/THSarabunNew.ttf}{%
+      \newfontfamily\thaifont{THSarabunNew}[Scale=1.3333, Script=Thai, Path=fonts/,
+        Extension=.ttf, UprightFont=*, BoldFont=* Bold,
+        ItalicFont=* Italic, BoldItalicFont=* BoldItalic]%
+    }{%
+      \ClassWarningNoLine{muthesis2026}{TH Sarabun New not found;
+        using Laksaman for Thai text}%
+      \newfontfamily\thaifont{Laksaman}[Scale=0.8867, Script=Thai, Extension=.otf,
+        UprightFont=*, BoldFont=*-Bold, ItalicFont=*-Italic,
+        BoldItalicFont=*-BoldItalic]%
+    }%
+  }
+\else
+  \RequirePackage{times}
+\fi
+\usepackage[hidelinks,bookmarks]{hyperref}
 \if@natbibmode
   \RequirePackage{natbib}% this cannot go inside \DeclareOption argument
   \bibpunct{(}{)}{;}{a}{}{,}%
@@ -153,7 +188,10 @@
 \def\@advisorycommitteesheading{Thesis Advisory Committees}
 \def\@examcommitteesheading{Thesis Examination Committees}
 
+\def\@thaidocumentname{วิทยานิพนธ์}
+
 \newcommand{\thesisplan}{
+	\def\@thaidocumentname{วิทยานิพนธ์}
 	\def\@submittedstatement{A THESIS SUBMITTED IN PARTIAL FULFILLMENT}
 	\def\@documentname{Thesis}
 	\def\@documentnamelc{Thesis}
@@ -163,6 +201,7 @@
 	\def\@examcommitteesheading{Thesis Examination Committees}
 }
 \newcommand{\thematicplan}{
+	\def\@thaidocumentname{สารนิพนธ์}
 	\def\@submittedstatement{A THEMATIC PAPER SUBMITTED IN PARTIAL FULFILLMENT}
 	\def\@documentname{Thematic Paper}
 	\def\@documentnamelc{Thematic paper}
@@ -172,6 +211,7 @@
 	\def\@examcommitteesheading{Thematic paper Examination Committees}
 }
 \newcommand{\independentstudyplan}{
+	\def\@thaidocumentname{การค้นคว้าอิสระ}
 	\def\@submittedstatement{AN INDEPENDENT STUDY SUBMITTED IN PARTIAL FULFILLMENT}
 	\def\@documentname{Independent Study}
 	\def\@documentnamelc{Independent study}
@@ -265,6 +305,8 @@
 \newcommand{\thaimajoradvisor}[1]{\def\@thaimajoradvisor{#1}}
 \newcommand{\thaicoadvisor}[1]{\def\@thaicoadvisor{#1}}
 \newcommand{\thaicoadvisorII}[1]{\def\@thaicoadvisorII{#1}}
+\newcommand{\thaidegreeabbr}[1]{\def\@thaidegreeabbr{#1}}
+\newcommand{\thaikeywords}[1]{\def\@thaikeywords{#1}}
 
 % information for Biography
 
@@ -353,6 +395,8 @@
 \thaimajor{}
 \thaicoadvisor{}
 \thaicoadvisorII{}
+\thaidegreeabbr{}
+\thaikeywords{}
 \firstdegree{Bachelor of Science}
 \preinstitution{}
 \preinstitutionLnII{}
@@ -582,7 +626,11 @@
 \else
 	%\titlepage
 	\newpage
+	\if@thaiprogram
+	\addcontentsline{toc}{chapter}{ABSTRACT (ENGLISH)}
+	\else
 	\addcontentsline{toc}{chapter}{ABSTRACT}
+	\fi
 	\@abstractbox
       	%\null\vfil
 	    \noindent\sloppy
@@ -617,6 +665,40 @@
 	\pageref{biography}\ pages
       	\end{tabbing}\fussy
   \linespacing{1.5}
+\fi
+}
+
+% Thai abstract, required for Thai programs (thaiprogram option).
+% Place it right after \abstract.
+\newcommand{\thaiabstract}[1]{%
+\if@thaiprogram
+	\newpage
+	\addcontentsline{toc}{chapter}{ABSTRACT (THAI)}
+	\@abstractbox
+	\begingroup
+	\thaifont\XeTeXlinebreaklocale "th"\XeTeXlinebreakskip=0pt plus 1pt
+	\fontsize{12pt}{21.4pt}\selectfont
+	\parindent=2cm \sloppy
+	\noindent{\bfseries\@thaititle\par}
+	\vspace{\baselineskip}\noindent
+	\@thaicandidate\ \ \@candidatenumber\par
+	\vspace{\baselineskip}\noindent
+	\@thaidegreeabbr\ (\@thaisubject)\par
+	\vspace{\baselineskip}\noindent
+	คณะกรรมการที่ปรึกษา\@thaidocumentname: \@thaimajoradvisor
+	\ifthenelse{\equal{\@thaicoadvisor}{}}{}{, \@thaicoadvisor}%
+	\ifthenelse{\equal{\@thaicoadvisorII}{}}{}{, \@thaicoadvisorII}\par
+	\vspace{\baselineskip}
+	\begin{center}บทคัดย่อ\end{center}
+	#1\par
+	\vspace{\baselineskip}\noindent
+	\makebox[25mm][l]{คำสำคัญ:}\parbox[t]{\dimexpr\textwidth-25mm}{\raggedright\@thaikeywords}\par
+	\vspace{\baselineskip}\noindent
+	\pageref{biography} หน้า\par
+	\endgroup
+\else
+	\ClassWarning{muthesis2026}{\protect\thaiabstract\space is ignored
+	  without the thaiprogram class option}%
 \fi
 }
 

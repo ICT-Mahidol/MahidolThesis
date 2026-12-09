@@ -1,0 +1,106 @@
+% Main file for Independent Study plan, Traditional Format, Thai-language book (Thai program).
+% PR07284 allows a flexible chapter structure at the advisor's discretion.
+% Compile with XeLaTeX: latexmk -xelatex main-th-independent-traditional.tex
+\documentclass{muthesis2026-th}
+\independentstudyplan
+\usepackage[numbers]{natbib}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{url}
+\usepackage[flushleft]{threeparttable}
+
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\thaititle{ชื่อเรื่องการค้นคว้าอิสระภาษาไทย}
+\title{English Title of Independent Study}
+\input{preamble-th}
+
+\begin{document}
+
+\maketitle
+
+\acknowledgements{%
+เขียนกิตติกรรมประกาศด้วยภาษาเขียนที่เป็นทางการ ความยาวไม่เกิน 1 หน้า
+การกล่าวถึงบุคคลต้องระบุคำนำหน้าชื่อ ชื่อ และนามสกุลให้ครบถ้วนถูกต้อง
+}
+
+\thaiabstract{%
+เขียนบทคัดย่อภาษาไทยที่นี่ ความยาวไม่เกิน 2 หน้า
+}
+
+\abstract{%
+Write the English abstract here. Keep within two pages.
+}
+
+\tableofcontents
+\listoftables
+\listoffigures
+%\listofabbreviations{%
+%\begin{tabbing}
+%\hspace{4cm}\=\kill
+%{\bfseries สัญลักษณ์/คำย่อ} \> {\bfseries ความหมาย} \\
+%DNA \> Deoxyribonucleic Acid \\
+%RNA \> Ribonucleic Acid \\
+%\end{tabbing}
+%}
+
+% โครงสร้างด้านล่างใช้ 6 บทตามค่าเริ่มต้น ตาม PR07284 จำนวนบทและรายละเอียดของแต่ละบท
+% ปรับได้ตามดุลยพินิจของอาจารย์ที่ปรึกษาและคณะกรรมการสอบ
+
+\chapter{บทนำ}
+อธิบายความเป็นมา ความสำคัญของปัญหา วัตถุประสงค์ และขอบเขตของการศึกษา \cite{mount2004bioinformatics}
+
+\chapter{วรรณกรรมและงานวิจัยที่เกี่ยวข้อง}
+ทบทวนแนวคิด ทฤษฎี และงานวิจัยที่เกี่ยวข้อง
+
+\chapter{วิธีการดำเนินการวิจัย}
+อธิบายขั้นตอนและวิธีการวิจัย
+
+\chapter{ผลการวิจัย}
+นำเสนอผลการวิจัย
+
+\section{หัวข้อหลัก}
+เนื้อหาของหัวข้อหลัก
+
+\subsection{หัวข้อย่อย}
+เนื้อหาของหัวข้อย่อย
+
+\begin{table}[h]
+\centering
+\caption{สรุปผลการวิจัย}
+\begin{tabular}{cl}
+\hline
+ลำดับ & ผลการวิจัย \\
+\hline
+1 & ผลการวิจัยข้อที่ 1 \\
+2 & ผลการวิจัยข้อที่ 2 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\rule{6cm}{4cm}
+\caption{กรอบแนวคิดการวิจัย}
+\end{figure}
+
+\chapter{การอภิปรายผล}
+อภิปรายผลการวิจัยโดยเชื่อมโยงกับวรรณกรรมที่เกี่ยวข้อง
+
+\chapter{บทสรุปและข้อเสนอแนะ}
+สรุปผลการวิจัยที่สำคัญ ข้อจำกัด และข้อเสนอแนะสำหรับการวิจัยครั้งต่อไป
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+%\appendix
+%\chapter{ชื่อภาคผนวก}
+
+\biography
+
+\end{document}
