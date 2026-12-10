@@ -1,5 +1,6 @@
 % Main file for Independent Study plan, Traditional Format.
 % PR07284 allows flexible chapter structure at advisor discretion.
+% Thai program (English-language book): use \documentclass[thaiprogram]{muthesis2026}
 \documentclass{muthesis2026}
 \independentstudyplan
 \usepackage[numbers]{natbib}
@@ -36,6 +37,12 @@
 \linespacing{1.2}
 Write the abstract here. Keep within two pages.
 }
+
+% Thai programs only: add a Thai abstract after the English one.
+% Requires \documentclass[thaiprogram]{muthesis2026} and XeLaTeX.
+%\thaiabstract{%
+%เขียนบทคัดย่อภาษาไทยที่นี่ ความยาวไม่เกิน 2 หน้า
+%}
 
 \tableofcontents
 \listoftables

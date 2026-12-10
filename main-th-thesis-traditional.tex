@@ -1,0 +1,117 @@
+% Main file for Thesis plan, Traditional Format, Thai-language book (Thai program).
+% PR07284 requires 6 mandatory chapters for Thesis Traditional Format.
+% Compile with XeLaTeX: latexmk -xelatex main-th-thesis-traditional.tex
+\documentclass{muthesis2026-th}
+\thesisplan
+\usepackage[numbers]{natbib}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{url}
+\usepackage[flushleft]{threeparttable}
+
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\thaititle{ชื่อเรื่องวิทยานิพนธ์ภาษาไทย}
+\title{English Title of Thesis}
+\input{preamble-th}
+
+\begin{document}
+
+\maketitle
+
+\acknowledgements{%
+เขียนกิตติกรรมประกาศด้วยภาษาเขียนที่เป็นทางการ ความยาวไม่เกิน 1 หน้า
+การกล่าวถึงบุคคลต้องระบุคำนำหน้าชื่อ ชื่อ และนามสกุลให้ครบถ้วนถูกต้อง
+}
+
+\thaiabstract{%
+เขียนบทคัดย่อภาษาไทยที่นี่ ความยาวไม่เกิน 2 หน้า
+}
+
+\abstract{%
+Write the English abstract here. Keep within two pages.
+}
+
+\tableofcontents
+\listoftables
+\listoffigures
+%\listofabbreviations{%
+%\begin{tabbing}
+%\hspace{4cm}\=\kill
+%{\bfseries สัญลักษณ์/คำย่อ} \> {\bfseries ความหมาย} \\
+%DNA \> Deoxyribonucleic Acid \\
+%RNA \> Ribonucleic Acid \\
+%\end{tabbing}
+%}
+
+\chapter{บทนำ}
+\section{ความเป็นมาและความสำคัญของปัญหา}
+อธิบายความเป็นมาและความสำคัญของปัญหาการวิจัย \cite{mount2004bioinformatics}
+\section{วัตถุประสงค์ของการวิจัย}
+\section{ขอบเขตของการวิจัย}
+\section{กรอบแนวคิดการวิจัย}
+\section{สมมติฐานการวิจัย}
+\section{วิธีดำเนินการวิจัยโดยสังเขป}
+\section{ข้อตกลงเบื้องต้น}
+\section{นิยามศัพท์}
+\section{ประโยชน์ที่คาดว่าจะได้รับ}
+
+\chapter{วรรณกรรมและงานวิจัยที่เกี่ยวข้อง}
+รวบรวมแนวคิด ทฤษฎี และงานวิจัยที่เกี่ยวข้อง ซึ่งเป็นพื้นฐานของกรอบแนวคิดการวิจัย
+
+\chapter{วิธีการดำเนินการวิจัย}
+อธิบายขั้นตอนและวิธีการวิจัยโดยละเอียด ได้แก่ ประชากรและกลุ่มตัวอย่าง เครื่องมือวิจัย
+การตรวจสอบคุณภาพเครื่องมือ การเก็บรวบรวมข้อมูล และสถิติหรือวิธีการวิเคราะห์ข้อมูล
+
+\chapter{ผลการวิจัย}
+นำเสนอผลการวิเคราะห์ข้อมูลหรือผลการทดลองอย่างเป็นระบบตามวัตถุประสงค์ของการวิจัย
+
+\section{หัวข้อหลัก}
+เนื้อหาของหัวข้อหลัก
+
+\subsection{หัวข้อย่อย}
+เนื้อหาของหัวข้อย่อย
+
+\subsubsection{หัวข้อย่อยระดับที่สาม}
+เนื้อหาของหัวข้อย่อยระดับที่สาม
+
+\begin{table}[h]
+\centering
+\caption{สรุปผลการวิจัย}
+\begin{tabular}{cl}
+\hline
+ลำดับ & ผลการวิจัย \\
+\hline
+1 & ผลการวิจัยข้อที่ 1 \\
+2 & ผลการวิจัยข้อที่ 2 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\rule{6cm}{4cm}
+\caption{กรอบแนวคิดการวิจัย}
+\end{figure}
+
+\chapter{การอภิปรายผล}
+อภิปรายผลการวิจัยโดยเชื่อมโยงกับแนวคิด ทฤษฎี และงานวิจัยที่เกี่ยวข้องในบทที่ 2
+
+\chapter{บทสรุปและข้อเสนอแนะ}
+สรุปผลการวิจัยที่สำคัญ ข้อจำกัดของการวิจัย (ถ้ามี) ข้อเสนอแนะในการนำผลการวิจัยไปใช้
+และข้อเสนอแนะสำหรับการวิจัยครั้งต่อไป
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+%\appendix
+%\chapter{ชื่อภาคผนวก}
+
+\biography
+
+\end{document}
